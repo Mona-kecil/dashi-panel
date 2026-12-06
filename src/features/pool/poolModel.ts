@@ -33,6 +33,8 @@ export const CHART_FUTURE_MS = 7 * DAY_MS;
 
 const FULL = 100;
 const EPSILON = 1e-6;
+/** Smallest reset gain, in pool percent, worth labeling or reporting as the next reset. */
+const MIN_LABELED_GAIN = 1;
 const PROVIDER_ORDER: readonly PoolProvider[] = ['claude', 'codex'];
 
 /** One pool per provider that has an enabled account, Claude first. Disabled accounts are out. */
@@ -196,8 +198,11 @@ export const projectPool = (
         resetsAt.set(s.account, (resetsAt.get(s.account) ?? t) + WEEK_MS);
       }
       if (gained > EPSILON) {
-        jumps.push({ atMs: t, gained, accounts: resetting.map((s) => s.account) });
         points.push({ atMs: t, remaining: total() });
+      }
+      // A reset that regains under 1% is drawn but not called out.
+      if (gained >= MIN_LABELED_GAIN) {
+        jumps.push({ atMs: t, gained, accounts: resetting.map((s) => s.account) });
       }
     }
   }

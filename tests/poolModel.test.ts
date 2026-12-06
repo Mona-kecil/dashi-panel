@@ -344,6 +344,16 @@ describe('next reset', () => {
   });
 });
 
+describe('reset call-outs', () => {
+  test('a reset that regains under 1% is drawn but not labeled or reported', () => {
+    const end = NOW + 7 * 24 * HOUR_MS;
+    const { points, jumps } = projectPool([state('a', 99.9, 10), state('b', 50, 50)], NOW, 0, end);
+    expect(jumps.map((j) => j.gained)).toEqual([50]);
+    const afterA = points.filter((p) => p.atMs === NOW + 10 * HOUR_MS).at(-1);
+    expect(afterA?.remaining).toBeCloseTo(150, 4);
+  });
+});
+
 describe('5-hour state', () => {
   test('reports the live account, not the one whose weekly quota is gone', () => {
     expect(viewOf(fixture(), 'claude').fiveHour).toEqual({

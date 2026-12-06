@@ -22,7 +22,7 @@ describe('provider card', () => {
     expect(copy).toContain('98%');
     expect(copy).toContain('of 200%');
     expect(copy).toMatch(/First empty flowyourminds now, back \w{3} \d\d:\d\d/);
-    expect(copy).toMatch(/secretz\.main 82% of 5h, resets \w{3} \d\d:\d\d/);
+    expect(copy).toMatch(/secretz\.main 82% of 5h left, resets \w{3} \d\d:\d\d/);
     expect(copy).toMatch(/Next reset \+100% \w{3} \d\d:\d\d/);
     expect(copy).toMatch(/Burn, last 3h 0\.2%\/h/);
     expect(copy).toContain('Recorded');
