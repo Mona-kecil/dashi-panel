@@ -1,3 +1,12 @@
+# Dashi panel
+
+Management web panel for [Dashi](https://github.com/Mona-kecil/dashi). It is a fork of
+[Cli-Proxy-API-Management-Center](https://github.com/router-for-me/Cli-Proxy-API-Management-Center)
+by router-for-me, and adds keyless login: when the hub trusts the visitor's network
+(`management.trusted-networks`), the panel connects without asking for a management key.
+
+---
+
 <div align="center">
 
 <img src="./logo.jpg" alt="CLI Proxy API" width="144">
