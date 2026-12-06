@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { DashiMark } from '@/components/ui/DashiMark';
 import { useHeaderRefresh } from '@/hooks/useHeaderRefresh';
 import { PoolCard } from './PoolCard';
 import { buildPoolView, providerPools } from './poolModel';
@@ -18,7 +19,10 @@ export function PoolPage() {
 
   return (
     <div className={styles.page}>
-      <h1 className={styles.title}>{t('pool.title')}</h1>
+      <h1 className={styles.brand}>
+        <DashiMark className={styles.brandMark} />
+        Dashi
+      </h1>
 
       {problem ? (
         <p className={styles.error} role="alert">
