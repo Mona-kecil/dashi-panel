@@ -67,7 +67,7 @@ describe('loading the pool', () => {
     expect(calls).toEqual(['refresh']);
   });
 
-  test('reads only the window the chart draws', async () => {
+  test('reads back one day plus an hour, enough for the weekly forecast', async () => {
     let since = 0;
     const { source } = fakeSource({
       history: async (sinceMs) => {
@@ -76,8 +76,7 @@ describe('loading the pool', () => {
       },
     });
     await loadPool(source, 'poll', NOW);
-    expect(NOW - since).toBeGreaterThanOrEqual(3 * 24 * 3_600_000);
-    expect(NOW - since).toBeLessThan(4 * 24 * 3_600_000);
+    expect(NOW - since).toBe(25 * 3_600_000);
   });
 
   test('a failure is an error state carrying the message', async () => {

@@ -1,5 +1,5 @@
 import { getErrorMessage } from '@/utils/helpers';
-import { CHART_PAST_MS, HOUR_MS } from './poolModel';
+import { HISTORY_LOOKBACK_MS } from './poolModel';
 import type { PoolSource } from './poolApi';
 import type { EpochMs, QuotaHistory } from './types';
 
@@ -35,7 +35,7 @@ export const loadPool = async (
 ): Promise<PoolLoad> => {
   try {
     if (mode === 'refresh') return { kind: 'ready', history: await source.refresh() };
-    const history = await source.history(nowMs - CHART_PAST_MS - HOUR_MS);
+    const history = await source.history(nowMs - HISTORY_LOOKBACK_MS);
     if (mode === 'open' && isStale(history)) {
       // A failed pass leaves the recorded history usable, so it is not an error.
       const refreshed = await source.refresh().catch(() => null);
