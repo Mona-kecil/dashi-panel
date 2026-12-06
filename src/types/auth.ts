@@ -10,10 +10,21 @@ export interface LoginCredentials {
   rememberPassword?: boolean;
 }
 
+/**
+ * How a management session authenticates. A key session sends a bearer key; a keyless session
+ * relies on the hub trusting the client's network and sends no Authorization header.
+ */
+export type ManagementCredential = { kind: 'key'; managementKey: string } | { kind: 'keyless' };
+
+export type SessionKind = ManagementCredential['kind'];
+
 // 认证状态
 export interface AuthState {
   isAuthenticated: boolean;
+  /** Set while authenticated; null otherwise. */
+  sessionKind: SessionKind | null;
   apiBase: string;
+  /** Bearer key of a key session. Always empty for keyless sessions. */
   managementKey: string;
   rememberPassword: boolean;
   serverVersion: string | null;

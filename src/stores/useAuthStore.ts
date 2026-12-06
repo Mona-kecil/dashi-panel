@@ -5,7 +5,7 @@
 
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import type { AuthState, LoginCredentials, ConnectionStatus } from '@/types';
+import type { AuthState, LoginCredentials, ConnectionStatus, ManagementCredential } from '@/types';
 import { STORAGE_KEY_AUTH } from '@/utils/constants';
 import { isCurrentObfuscated } from '@/utils/encryption';
 import { optionalLocalStorage } from '@/services/storage/optionalLocalStorage';
@@ -23,18 +23,45 @@ const authStorage = new ObfuscatedStorageService(() => optionalLocalStorage);
 interface AuthStoreState extends AuthState {
   connectionStatus: ConnectionStatus;
 
+  /** Once per page load: set once the trusted-network (keyless) probe ran or was ruled out. */
+  keylessProbeSpent: boolean;
+
   // 操作
   login: (credentials: LoginCredentials) => Promise<void>;
+  /** Connect as a trusted client without a key. Rejects when the hub requires one. */
+  connectKeyless: (apiBase: string) => Promise<void>;
+  /** Shared login transaction for both session kinds. */
+  establishSession: (
+    apiBase: string,
+    credential: ManagementCredential,
+    options?: { rememberPassword?: boolean; timeout?: number }
+  ) => Promise<void>;
   logout: () => void;
   checkAuth: () => Promise<boolean>;
   restoreSession: () => Promise<boolean>;
   /** 同步判断 restoreSession 是否会尝试自动登录（不产生副作用），用于决定首屏显示启动画面还是表单 */
   hasRestorableSession: () => boolean;
+  /** Whether restoreSession will still try the keyless probe in this page load. */
+  willProbeKeyless: () => boolean;
   updateServerVersion: (version: string | null, buildDate?: string | null) => void;
   updateServerPluginSupport: (supportsPlugin: boolean) => void;
 }
 
 let restoreSessionPromise: Promise<boolean> | null = null;
+
+/** A speculative probe must not leave the login form waiting on a slow or silent hub. */
+const KEYLESS_PROBE_TIMEOUT_MS = 8000;
+
+const credentialKey = (credential: ManagementCredential): string =>
+  credential.kind === 'key' ? credential.managementKey : '';
+
+/** The credential a stored session authenticates with, or null when it has none. */
+const storedCredential = (
+  state: Pick<AuthState, 'sessionKind' | 'managementKey'>
+): ManagementCredential | null => {
+  if (state.sessionKind === 'keyless') return { kind: 'keyless' };
+  return state.managementKey ? { kind: 'key', managementKey: state.managementKey } : null;
+};
 
 /**
  * 自动登录的前提：上次登录时勾选了记住密码且未登出（isLoggedIn 标记），并且保存了密钥。
@@ -51,6 +78,8 @@ export const useAuthStore = create<AuthStoreState>()(
     (set, get) => ({
       // 初始状态
       isAuthenticated: false,
+      sessionKind: null,
+      keylessProbeSpent: false,
       apiBase: '',
       managementKey: '',
       rememberPassword: false,
@@ -92,6 +121,19 @@ export const useAuthStore = create<AuthStoreState>()(
               return true;
             } catch (error) {
               console.warn('Auto login failed:', error);
+              set({ keylessProbeSpent: true });
+              return false;
+            }
+          }
+
+          if (get().willProbeKeyless()) {
+            set({ keylessProbeSpent: true });
+            try {
+              await get().connectKeyless(resolvedBase);
+              return true;
+            } catch {
+              // Not a trusted client. This probe was silent, so show no connection error.
+              set({ connectionStatus: 'disconnected' });
               return false;
             }
           }
@@ -110,14 +152,29 @@ export const useAuthStore = create<AuthStoreState>()(
         return shouldAttemptAutoLogin(wasLoggedIn, base, managementKey);
       },
 
+      willProbeKeyless: () => !get().keylessProbeSpent && !get().isAuthenticated,
+
       // 登录
-      login: async (credentials) => {
-        const apiBase = normalizeApiBase(credentials.apiBase);
-        const managementKey = credentials.managementKey.trim();
-        const rememberPassword = credentials.rememberPassword ?? get().rememberPassword ?? false;
+      login: (credentials) =>
+        get().establishSession(
+          credentials.apiBase,
+          { kind: 'key', managementKey: credentials.managementKey.trim() },
+          { rememberPassword: credentials.rememberPassword }
+        ),
+
+      connectKeyless: (apiBase) =>
+        get().establishSession(apiBase, { kind: 'keyless' }, { timeout: KEYLESS_PROBE_TIMEOUT_MS }),
+
+      establishSession: async (rawApiBase, credential, options = {}) => {
+        const apiBase = normalizeApiBase(rawApiBase);
+        const managementKey = credentialKey(credential);
+        const rememberPassword = options.rememberPassword ?? get().rememberPassword ?? false;
 
         // A retry with identical credentials still owns a new attempt (and new response events).
-        apiClient.setConfig({ apiBase, managementKey }, { newSession: true });
+        apiClient.setConfig(
+          { apiBase, managementKey, timeout: options.timeout },
+          { newSession: true }
+        );
         const attempt = apiClient.getConnectionRevision();
         const isCurrentAttempt = () => attempt === apiClient.getConnectionRevision();
 
@@ -152,15 +209,20 @@ export const useAuthStore = create<AuthStoreState>()(
             throw new DOMException('The management connection changed.', 'AbortError');
           }
 
+          // The probe's short timeout must not outlive the probe.
+          if (options.timeout) apiClient.setConfig({ apiBase, managementKey });
+
           // 登录成功
           set({
             isAuthenticated: true,
+            sessionKind: credential.kind,
             apiBase,
             managementKey,
             rememberPassword,
             connectionStatus: 'connected',
           });
-          if (rememberPassword) {
+          // A keyless session has no password to remember, so it never marks a restorable login.
+          if (rememberPassword && credential.kind === 'key') {
             optionalLocalStorage.setItem('isLoggedIn', 'true');
           } else {
             optionalLocalStorage.removeItem('isLoggedIn');
@@ -183,6 +245,8 @@ export const useAuthStore = create<AuthStoreState>()(
         useQuotaStore.getState().clearCodexCreditOverageOperations();
         set({
           isAuthenticated: false,
+          sessionKind: null,
+          keylessProbeSpent: true,
           apiBase: '',
           managementKey: '',
           serverVersion: null,
@@ -195,15 +259,16 @@ export const useAuthStore = create<AuthStoreState>()(
 
       // 检查认证状态
       checkAuth: async () => {
-        const { managementKey, apiBase } = get();
+        const { apiBase } = get();
+        const credential = storedCredential(get());
 
-        if (!managementKey || !apiBase) {
+        if (!credential || !apiBase) {
           return false;
         }
 
         try {
           // 重新配置客户端
-          apiClient.setConfig({ apiBase, managementKey });
+          apiClient.setConfig({ apiBase, managementKey: credentialKey(credential) });
           set({ supportsPlugin: false });
 
           // 验证连接

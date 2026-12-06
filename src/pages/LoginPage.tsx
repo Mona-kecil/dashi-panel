@@ -117,10 +117,11 @@ export function LoginPage() {
     return remembered || Boolean(key);
   });
   const [phase, setPhase] = useState<LoginPhase>('idle');
-  // 仅在确实会自动登录时显示启动画面
-  const [autoLoading, setAutoLoading] = useState(() =>
-    useAuthStore.getState().hasRestorableSession()
-  );
+  // 仅在确实会自动登录（含受信任网络的免密探测）时显示启动画面
+  const [autoLoading, setAutoLoading] = useState(() => {
+    const auth = useAuthStore.getState();
+    return auth.hasRestorableSession() || auth.willProbeKeyless();
+  });
   const [autoLoginSuccess, setAutoLoginSuccess] = useState(false);
   const [error, setError] = useState('');
 
