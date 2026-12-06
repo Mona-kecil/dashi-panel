@@ -32,29 +32,23 @@ export interface QuotaHistory {
   samples: QuotaSample[];
 }
 
-/** One provider's enabled accounts and their recorded samples. */
-export interface ProviderPool {
+/** One quota window as of now. */
+export interface Meter {
+  /** Whole percent left, 0..100. */
+  left: number;
+  /** Null when the window has already reset and no new one has started yet. */
+  resetsAtMs: EpochMs | null;
+}
+
+/** One row of the page: an enabled account and its two windows. */
+export interface AccountView {
+  id: AccountId;
   provider: PoolProvider;
-  accounts: PoolAccount[];
-  samples: QuotaSample[];
-}
-
-/** An account's weekly quota as of `now`: stale windows already rolled over. */
-export interface WeeklyState {
-  account: AccountId;
   label: string;
-  /** 0..100 */
-  remaining: number;
-  /** Next weekly reset after now, or null when the hub does not know it. */
-  resetsAtMs: EpochMs | null;
-}
-
-/** An account's 5-hour window as of `now`. */
-export interface SessionState {
-  account: AccountId;
-  label: string;
-  /** 0..100 */
-  remaining: number;
-  /** Null when the window is idle (already reset, no new one started). */
-  resetsAtMs: EpochMs | null;
+  /** Null when the account has no 5-hour window (Codex Plus). */
+  fiveHour: Meter | null;
+  week: Meter | null;
+  /** When the weekly quota runs out at the last day's pace, if that is before the reset. */
+  runsOutAtMs: EpochMs | null;
+  error: string | null;
 }
