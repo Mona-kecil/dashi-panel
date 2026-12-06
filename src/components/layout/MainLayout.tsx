@@ -20,6 +20,7 @@ import {
   EMPTY_PROVIDER_LOGOS,
   PluginProviderLogos,
 } from '@/features/plugins/providerLogos';
+import { DASHI_SHELL_CLASS } from '@/features/pool/dashiMode';
 import { MainRoutes } from '@/router/MainRoutes';
 import { authFilesApi, pluginsApi } from '@/services/api';
 import {
@@ -998,7 +999,7 @@ export function MainLayout() {
     <div
       className={`app-shell ${sidebarCollapsed ? 'sidebar-is-collapsed' : ''} ${
         arrivingFromLogin ? 'app-shell--arriving' : ''
-      }`}
+      } ${DASHI_SHELL_CLASS}`}
     >
       <header className="main-header" ref={headerRef}>
         <button
