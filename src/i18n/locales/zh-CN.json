@@ -2605,5 +2605,29 @@
     "remove_pattern": "删除第 {{row}} 行正则规则",
     "move_up": "上移第 {{row}} 行正则规则",
     "move_down": "下移第 {{row}} 行正则规则"
+  },
+  "pool": {
+    "title": "额度",
+    "accounts_other": "{{count}} 个账号",
+    "of": "共 {{total}}",
+    "first_empty": "最先耗尽",
+    "next_reset": "下次重置",
+    "burn": "近 3 小时消耗",
+    "empty_now": "{{account}} 已耗尽",
+    "empty_now_back": "{{account}} 已耗尽，{{time}} 恢复",
+    "empty_at": "{{account}} {{time}}",
+    "none_in_week": "7 天内无",
+    "five_hour": "{{account}} 5 小时额度剩 {{percent}}%，{{time}} 重置",
+    "five_hour_idle": "{{account}} 5 小时额度剩 {{percent}}%",
+    "now": "现在",
+    "recorded": "已记录",
+    "projected": "预测",
+    "tooltip": "{{time}} · 剩余 {{value}}%",
+    "tooltip_projected": "{{time}} · 剩余 {{value}}% · 预测",
+    "chart_label": "{{provider}} 周额度池，共 {{total}}，剩余 {{remaining}}",
+    "account_error": "{{account}}：{{message}}",
+    "error_unsupported": "此 Hub 无法提供额度历史。请升级 Hub 后刷新。",
+    "error_failed": "无法加载额度历史：{{message}}",
+    "no_accounts": "还没有 Claude 或 Codex 账号。"
   }
 }

@@ -2614,5 +2614,29 @@
     "remove_pattern": "{{row}}행 정규식 규칙 삭제",
     "move_up": "{{row}}행 정규식 규칙 위로 이동",
     "move_down": "{{row}}행 정규식 규칙 아래로 이동"
+  },
+  "pool": {
+    "title": "할당량",
+    "accounts_other": "계정 {{count}}개",
+    "of": "전체 {{total}}",
+    "first_empty": "가장 먼저 소진",
+    "next_reset": "다음 초기화",
+    "burn": "최근 3시간 소모",
+    "empty_now": "{{account}} 소진됨",
+    "empty_now_back": "{{account}} 소진됨, {{time}} 복구",
+    "empty_at": "{{account}} {{time}}",
+    "none_in_week": "7일 내 없음",
+    "five_hour": "{{account}} 5시간 {{percent}}% 남음, {{time}} 초기화",
+    "five_hour_idle": "{{account}} 5시간 {{percent}}% 남음",
+    "now": "지금",
+    "recorded": "기록",
+    "projected": "예측",
+    "tooltip": "{{time}} · {{value}}% 남음",
+    "tooltip_projected": "{{time}} · {{value}}% 남음 · 예측",
+    "chart_label": "{{provider}} 주간 할당량 풀, {{total}} 중 {{remaining}} 남음",
+    "account_error": "{{account}}: {{message}}",
+    "error_unsupported": "이 허브는 할당량 기록을 제공하지 않습니다. 허브를 업데이트한 뒤 새로고침하세요.",
+    "error_failed": "할당량 기록을 불러오지 못했습니다: {{message}}",
+    "no_accounts": "Claude 또는 Codex 계정이 아직 없습니다."
   }
 }

@@ -2632,5 +2632,32 @@
     "remove_pattern": "Удалить правило regex {{row}}",
     "move_up": "Переместить правило regex {{row}} вверх",
     "move_down": "Переместить правило regex {{row}} вниз"
+  },
+  "pool": {
+    "title": "Квота",
+    "accounts_one": "{{count}} аккаунт",
+    "accounts_few": "{{count}} аккаунта",
+    "accounts_many": "{{count}} аккаунтов",
+    "accounts_other": "{{count}} аккаунта",
+    "of": "из {{total}}",
+    "first_empty": "Первым закончится",
+    "next_reset": "Ближайший сброс",
+    "burn": "Расход за 3 ч",
+    "empty_now": "{{account}} уже пуст",
+    "empty_now_back": "{{account}} уже пуст, вернётся {{time}}",
+    "empty_at": "{{account}} {{time}}",
+    "none_in_week": "Нет за 7 дней",
+    "five_hour": "{{account}}: осталось {{percent}}% из 5 ч, сброс {{time}}",
+    "five_hour_idle": "{{account}}: осталось {{percent}}% из 5 ч",
+    "now": "Сейчас",
+    "recorded": "Записано",
+    "projected": "Прогноз",
+    "tooltip": "{{time}} · осталось {{value}}%",
+    "tooltip_projected": "{{time}} · осталось {{value}}% · прогноз",
+    "chart_label": "Недельная квота {{provider}}: осталось {{remaining}} из {{total}}",
+    "account_error": "{{account}}: {{message}}",
+    "error_unsupported": "Этот хаб не отдаёт историю квот. Обновите хаб и перезагрузите страницу.",
+    "error_failed": "Не удалось загрузить историю квот: {{message}}",
+    "no_accounts": "Аккаунтов Claude и Codex пока нет."
   }
 }

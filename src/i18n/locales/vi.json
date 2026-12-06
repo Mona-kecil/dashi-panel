@@ -2614,5 +2614,29 @@
     "remove_pattern": "Xóa quy tắc regex dòng {{row}}",
     "move_up": "Chuyển quy tắc regex dòng {{row}} lên",
     "move_down": "Chuyển quy tắc regex dòng {{row}} xuống"
+  },
+  "pool": {
+    "title": "Hạn mức",
+    "accounts_other": "{{count}} tài khoản",
+    "of": "trên {{total}}",
+    "first_empty": "Hết đầu tiên",
+    "next_reset": "Lần đặt lại tới",
+    "burn": "Tiêu hao 3 giờ qua",
+    "empty_now": "{{account}} đã hết",
+    "empty_now_back": "{{account}} đã hết, có lại {{time}}",
+    "empty_at": "{{account}} {{time}}",
+    "none_in_week": "Không có trong 7 ngày",
+    "five_hour": "{{account}} còn {{percent}}% của 5 giờ, đặt lại {{time}}",
+    "five_hour_idle": "{{account}} còn {{percent}}% của 5 giờ",
+    "now": "Bây giờ",
+    "recorded": "Đã ghi",
+    "projected": "Dự báo",
+    "tooltip": "{{time}} · còn {{value}}%",
+    "tooltip_projected": "{{time}} · còn {{value}}% · dự báo",
+    "chart_label": "Hạn mức tuần của {{provider}}, còn {{remaining}} trên {{total}}",
+    "account_error": "{{account}}: {{message}}",
+    "error_unsupported": "Hub này không cung cấp lịch sử hạn mức. Hãy cập nhật hub rồi làm mới.",
+    "error_failed": "Không tải được lịch sử hạn mức: {{message}}",
+    "no_accounts": "Chưa có tài khoản Claude hoặc Codex."
   }
 }
