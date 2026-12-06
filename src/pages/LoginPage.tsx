@@ -9,9 +9,9 @@ import {
 } from '@/stores/useLoginTransitionStore';
 import { prefersReducedMotion } from '@/hooks/motion';
 import { detectApiBaseFromLocation, normalizeApiBase } from '@/utils/connection';
-import { LANGUAGE_LABEL_KEYS, LANGUAGE_ORDER } from '@/utils/constants';
+import { LANGUAGE_LABEL_KEYS, LANGUAGE_ORDER, PRODUCT_NAME } from '@/utils/constants';
 import { isSupportedLanguage } from '@/utils/language';
-import { INLINE_LOGO_JPEG } from '@/assets/logoInline';
+import { DashiMark } from '@/components/ui/DashiMark';
 import type { ApiError } from '@/types';
 import { LegacyBackendError } from '@/services/api/legacyBackendProbe';
 import { DotMatrixHero } from './login/DotMatrixHero';
@@ -20,9 +20,6 @@ import { resolveLoginRedirect } from '@/router/loginRedirect';
 import styles from './LoginPage.module.scss';
 
 export type LoginPhase = 'idle' | 'connecting' | 'success' | 'exiting';
-
-/** 左上角品牌名：产品全称，所有语言下保持英文，不走 i18n */
-export const LOGIN_BRAND_NAME = 'CLI Proxy API Management Center';
 
 /** 语言下拉层最小宽度：最长的语言名（繁體中文（台灣））单行显示 */
 const LANGUAGE_DROPDOWN_MIN_WIDTH = 180;
@@ -256,10 +253,8 @@ export function LoginPage() {
         {!showSplash && (
           <header className={styles.topBar}>
             <div className={styles.brandMark}>
-              <img src={INLINE_LOGO_JPEG} alt="" className={styles.brandLogo} />
-              <span className={styles.brandName} title={LOGIN_BRAND_NAME}>
-                {LOGIN_BRAND_NAME}
-              </span>
+              <DashiMark className={styles.brandLogo} />
+              <span className={styles.brandName}>{PRODUCT_NAME}</span>
             </div>
             <Select
               className={styles.languageSelect}
@@ -278,10 +273,9 @@ export function LoginPage() {
         <main className={styles.main}>
           {showSplash ? (
             <div className={styles.splash} role="status" aria-live="polite">
-              <img src={INLINE_LOGO_JPEG} alt="" className={styles.splashLogo} />
+              <DashiMark className={styles.splashLogo} />
               <div className={styles.splashText}>
                 <h1 className={styles.splashTitle}>{t('splash.title')}</h1>
-                <p className={styles.splashSubtitle}>{t('splash.subtitle')}</p>
               </div>
               <div className={styles.splashLoader} aria-hidden="true">
                 <div className={styles.splashLoaderBar} />
@@ -289,7 +283,7 @@ export function LoginPage() {
             </div>
           ) : (
             <div className={styles.column}>
-              <h1 className={styles.title}>{t('splash.subtitle')}</h1>
+              <h1 className={styles.title}>{t('login.submit_button')}</h1>
               <LoginForm
                 apiBase={apiBase}
                 detectedBase={detectedBase}

@@ -96,8 +96,6 @@
 .brandLogo {
   width: 22px;
   height: 22px;
-  border-radius: 6px;
-  object-fit: cover;
   flex-shrink: 0;
 }
 
@@ -300,8 +298,7 @@
 .splashLogo {
   width: 56px;
   height: 56px;
-  border-radius: 14px;
-  object-fit: cover;
+  color: var(--text-primary);
 }
 
 .splashText {
@@ -316,12 +313,6 @@
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--text-primary);
-}
-
-.splashSubtitle {
-  margin: 0;
-  font-size: 14px;
-  color: var(--text-secondary);
 }
 
 .splashLoader {

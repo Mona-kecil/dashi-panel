@@ -67,12 +67,11 @@
     "unsaved_changes_message": "You have unsaved changes. Leaving now will discard them. Do you want to leave?"
   },
   "title": {
-    "login": "CLI Proxy API Management Center",
-    "abbr": "CPAMC"
+    "login": "Dashi",
+    "abbr": "Dashi"
   },
   "splash": {
-    "title": "CLI Proxy API",
-    "subtitle": "Management Center"
+    "title": "Dashi"
   },
   "login": {
     "connection_current": "Current URL",
@@ -120,7 +119,7 @@
     "plugins": "Plugins",
     "config_management": "Config Panel",
     "logs": "Logs Viewer",
-    "system_info": "Management Center Info"
+    "system_info": "Dashi Info"
   },
   "nav_groups": {
     "operate": "Operate",
@@ -1989,8 +1988,8 @@
     "models_catalog_refresh_hint": "Update the shared model catalog to get the latest model information.",
     "models_catalog_refresh_success": "Model catalog updated.",
     "models_catalog_refresh_failed": "Model catalog update failed",
-    "title": "Management Center Info",
-    "about_title": "CLI Proxy API Management Center",
+    "title": "Dashi Info",
+    "about_title": "Dashi",
     "models_title": "Available Models",
     "models_desc": "Click “Refresh list” to see the latest available models. If a new model is missing, try “Update model catalog”.",
     "models_loading": "Loading available models...",

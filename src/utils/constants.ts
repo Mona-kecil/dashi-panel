@@ -54,5 +54,7 @@ export const LANGUAGE_LABEL_KEYS: Record<Language, string> = {
 };
 export const SUPPORTED_LANGUAGES = LANGUAGE_ORDER;
 
+export const PRODUCT_NAME = 'Dashi';
+
 // 通知持续时间
 export const NOTIFICATION_DURATION_MS = 3000;
