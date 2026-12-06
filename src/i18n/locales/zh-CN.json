@@ -2607,6 +2607,18 @@
     "move_down": "下移第 {{row}} 行正则规则"
   },
   "pool": {
+    "left": "剩余",
+    "used_up": "已用完",
+    "five_hours": "5 小时",
+    "week": "每周",
+    "resets_in": "{{time}}后重置",
+    "resets_at": "{{time}}重置",
+    "runs_out_in": "{{time}}后用完",
+    "runs_out_at": "{{time}}用完",
+    "duration_hm": "{{hours}}小时{{minutes}}分钟",
+    "duration_m": "{{minutes}}分钟",
+    "no_five_hour": "无 5 小时限额",
+    "updated_ago": "{{minutes}} 分钟前更新",
     "account_error": "{{account}}：{{message}}",
     "error_unsupported": "此 Hub 无法提供额度历史。请升级 Hub 后刷新。",
     "error_failed": "无法加载额度历史：{{message}}",

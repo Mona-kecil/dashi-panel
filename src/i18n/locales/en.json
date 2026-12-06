@@ -2616,6 +2616,18 @@
     "move_down": "Move regex row {{row}} down"
   },
   "pool": {
+    "left": "left",
+    "used_up": "Used up",
+    "five_hours": "5 hours",
+    "week": "Week",
+    "resets_in": "Resets in {{time}}",
+    "resets_at": "Resets {{time}}",
+    "runs_out_in": "Runs out in {{time}}",
+    "runs_out_at": "Runs out {{time}}",
+    "duration_hm": "{{hours}}h {{minutes}}m",
+    "duration_m": "{{minutes}}m",
+    "no_five_hour": "No 5-hour limit",
+    "updated_ago": "Updated {{minutes}} min ago",
     "account_error": "{{account}}: {{message}}",
     "error_unsupported": "This hub cannot report quota history. Update the hub, then refresh.",
     "error_failed": "Could not load quota history: {{message}}",

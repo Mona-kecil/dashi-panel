@@ -2616,6 +2616,18 @@
     "move_down": "{{row}}. regex satırını aşağı taşı"
   },
   "pool": {
+    "left": "kaldı",
+    "used_up": "Bitti",
+    "five_hours": "5 saat",
+    "week": "Hafta",
+    "resets_in": "{{time}} sonra sıfırlanır",
+    "resets_at": "{{time}} sıfırlanır",
+    "runs_out_in": "{{time}} sonra biter",
+    "runs_out_at": "{{time}} biter",
+    "duration_hm": "{{hours}} sa {{minutes}} dk",
+    "duration_m": "{{minutes}} dk",
+    "no_five_hour": "5 saatlik sınır yok",
+    "updated_ago": "{{minutes}} dk önce güncellendi",
     "account_error": "{{account}}: {{message}}",
     "error_unsupported": "Bu hub kota geçmişi sunmuyor. Hub'ı güncelleyip sayfayı yenileyin.",
     "error_failed": "Kota geçmişi yüklenemedi: {{message}}",

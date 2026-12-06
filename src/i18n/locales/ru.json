@@ -2634,6 +2634,18 @@
     "move_down": "Переместить правило regex {{row}} вниз"
   },
   "pool": {
+    "left": "осталось",
+    "used_up": "Исчерпано",
+    "five_hours": "5 часов",
+    "week": "Неделя",
+    "resets_in": "Сброс через {{time}}",
+    "resets_at": "Сброс {{time}}",
+    "runs_out_in": "Закончится через {{time}}",
+    "runs_out_at": "Закончится {{time}}",
+    "duration_hm": "{{hours}} ч {{minutes}} мин",
+    "duration_m": "{{minutes}} мин",
+    "no_five_hour": "Нет 5-часового лимита",
+    "updated_ago": "Обновлено {{minutes}} мин назад",
     "account_error": "{{account}}: {{message}}",
     "error_unsupported": "Этот хаб не отдаёт историю квот. Обновите хаб и перезагрузите страницу.",
     "error_failed": "Не удалось загрузить историю квот: {{message}}",

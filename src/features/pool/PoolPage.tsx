@@ -1,34 +1,18 @@
-import { useTranslation } from 'react-i18next';
-import { DashiMark } from '@/components/ui/DashiMark';
+import { useState } from 'react';
 import { useHeaderRefresh } from '@/hooks/useHeaderRefresh';
+import { useInterval } from '@/hooks/useInterval';
+import { MINUTE_MS } from './poolModel';
+import { PoolScreen } from './PoolScreen';
 import { usePoolHistory } from './usePoolHistory';
-import styles from './PoolPage.module.scss';
 
 export function PoolPage() {
-  const { t } = useTranslation();
-  const { history, problem, loading, refresh } = usePoolHistory();
+  const { history, receivedAtMs, problem, loading, refresh } = usePoolHistory();
   useHeaderRefresh(refresh);
 
-  return (
-    <div className={styles.page}>
-      <h1 className={styles.brand}>
-        <DashiMark className={styles.brandMark} />
-        Dashi
-      </h1>
+  // Countdowns move on the hub's clock, so a wrong browser clock cannot skew them.
+  const [clockMs, setClockMs] = useState(() => Date.now());
+  useInterval(() => setClockMs(Date.now()), MINUTE_MS);
+  const nowMs = history ? history.nowMs + Math.max(0, clockMs - receivedAtMs) : clockMs;
 
-      {problem ? (
-        <p className={styles.error} role="alert">
-          {problem.kind === 'unsupported'
-            ? t('pool.error_unsupported')
-            : t('pool.error_failed', { message: problem.message })}
-        </p>
-      ) : null}
-
-      {loading ? <p className={styles.muted}>{t('common.loading')}</p> : null}
-      {history && history.accounts.length === 0 && !problem ? (
-        <p className={styles.muted}>{t('pool.no_accounts')}</p>
-      ) : null}
-
-    </div>
-  );
+  return <PoolScreen history={history} problem={problem} loading={loading} nowMs={nowMs} />;
 }

@@ -2616,6 +2616,18 @@
     "move_down": "Chuyển quy tắc regex dòng {{row}} xuống"
   },
   "pool": {
+    "left": "còn lại",
+    "used_up": "Đã dùng hết",
+    "five_hours": "5 giờ",
+    "week": "Tuần",
+    "resets_in": "Đặt lại sau {{time}}",
+    "resets_at": "Đặt lại {{time}}",
+    "runs_out_in": "Hết sau {{time}}",
+    "runs_out_at": "Hết {{time}}",
+    "duration_hm": "{{hours}} giờ {{minutes}} phút",
+    "duration_m": "{{minutes}} phút",
+    "no_five_hour": "Không có giới hạn 5 giờ",
+    "updated_ago": "Cập nhật {{minutes}} phút trước",
     "account_error": "{{account}}: {{message}}",
     "error_unsupported": "Hub này không cung cấp lịch sử hạn mức. Hãy cập nhật hub rồi làm mới.",
     "error_failed": "Không tải được lịch sử hạn mức: {{message}}",
