@@ -1,9 +1,8 @@
-import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import iconClaude from '@/assets/icons/claude.svg';
 import iconCodex from '@/assets/icons/codex.svg';
 import { DAY_MS } from './poolModel';
-import { createTimeFormat, minutesUntil } from './timeFormat';
+import { clockTime, minutesUntil, resetFormat, type ClockFormat } from './timeFormat';
 import type { AccountView, EpochMs, Meter, PoolProvider } from './types';
 import styles from './PoolPage.module.scss';
 
@@ -23,14 +22,15 @@ function TimeLine({
   nowMs,
   kind,
   className,
+  clockFormat,
 }: {
   atMs: EpochMs;
   nowMs: EpochMs;
   kind: TimeKind;
   className: string;
+  clockFormat: ClockFormat;
 }) {
-  const { t, i18n } = useTranslation();
-  const time = useMemo(() => createTimeFormat(i18n.language), [i18n.language]);
+  const { t } = useTranslation();
   let text: string;
   if (atMs - nowMs < DAY_MS) {
     const total = minutesUntil(atMs, nowMs);
@@ -46,7 +46,7 @@ function TimeLine({
     const total = minutesUntil(atMs, nowMs);
     const days = Math.floor(total / (24 * 60));
     const hours = Math.floor((total % (24 * 60)) / 60);
-    const when = `${time.weekdayDayTime(atMs)} (${t('pool.in_time', {
+    const when = `${clockTime.clock(atMs, resetFormat(clockFormat))} (${t('pool.in_time', {
       time: t('pool.duration_dh', { days, hours }),
     })})`;
     text =
@@ -55,7 +55,11 @@ function TimeLine({
         : t('pool.runs_out_at', { time: when });
   }
   return (
-    <time className={className} dateTime={new Date(atMs).toISOString()} title={time.full(atMs)}>
+    <time
+      className={className}
+      dateTime={new Date(atMs).toISOString()}
+      title={clockTime.full(atMs)}
+    >
       {text}
     </time>
   );
@@ -65,12 +69,14 @@ function MeterCell({
   label,
   meter,
   nowMs,
+  clockFormat,
   runsOutAtMs = null,
   dim = false,
 }: {
   label: string;
   meter: Meter;
   nowMs: EpochMs;
+  clockFormat: ClockFormat;
   runsOutAtMs?: EpochMs | null;
   dim?: boolean;
 }) {
@@ -94,10 +100,22 @@ function MeterCell({
         <span className={styles.fill} style={{ width: `${meter.left}%` }} />
       </span>
       {meter.resetsAtMs !== null ? (
-        <TimeLine atMs={meter.resetsAtMs} nowMs={nowMs} kind="resets" className={styles.reset} />
+        <TimeLine
+          atMs={meter.resetsAtMs}
+          nowMs={nowMs}
+          kind="resets"
+          className={styles.reset}
+          clockFormat={clockFormat}
+        />
       ) : null}
       {runsOutAtMs !== null ? (
-        <TimeLine atMs={runsOutAtMs} nowMs={nowMs} kind="runs_out" className={styles.forecast} />
+        <TimeLine
+          atMs={runsOutAtMs}
+          nowMs={nowMs}
+          kind="runs_out"
+          className={styles.forecast}
+          clockFormat={clockFormat}
+        />
       ) : null}
     </div>
   );
@@ -107,10 +125,12 @@ function AccountRow({
   view,
   nowMs,
   streamerMode,
+  clockFormat,
 }: {
   view: AccountView;
   nowMs: EpochMs;
   streamerMode: boolean;
+  clockFormat: ClockFormat;
 }) {
   const { t } = useTranslation();
   const { name, icon } = PROVIDERS[view.provider];
@@ -136,6 +156,7 @@ function AccountRow({
               label={t('pool.five_hours')}
               meter={view.fiveHour}
               nowMs={nowMs}
+              clockFormat={clockFormat}
               dim={weekUsedUp}
             />
           ) : (
@@ -148,6 +169,7 @@ function AccountRow({
               label={t('pool.week')}
               meter={view.week}
               nowMs={nowMs}
+              clockFormat={clockFormat}
               runsOutAtMs={view.runsOutAtMs}
             />
           ) : (
@@ -163,10 +185,12 @@ export function PoolRows({
   views,
   nowMs,
   streamerMode,
+  clockFormat,
 }: {
   views: AccountView[];
   nowMs: EpochMs;
   streamerMode: boolean;
+  clockFormat: ClockFormat;
 }) {
   const { t } = useTranslation();
   return (
@@ -178,7 +202,13 @@ export function PoolRows({
       </div>
       <ul className={styles.list}>
         {views.map((view) => (
-          <AccountRow key={view.id} view={view} nowMs={nowMs} streamerMode={streamerMode} />
+          <AccountRow
+            key={view.id}
+            view={view}
+            nowMs={nowMs}
+            streamerMode={streamerMode}
+            clockFormat={clockFormat}
+          />
         ))}
       </ul>
     </div>

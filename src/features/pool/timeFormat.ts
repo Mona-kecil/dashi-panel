@@ -11,13 +11,15 @@ export const CLOCK_LOCALE = 'en-ID';
 export const parseClockFormat = (value: unknown): ClockFormat =>
   CLOCK_FORMATS.find((format) => format === value) ?? CLOCK_FORMATS[0];
 
+/** A reset can be days away, so the zone-only "time" format would drop the day. */
+export const resetFormat = (format: ClockFormat): ClockFormat =>
+  format === 'time' ? 'short24' : format;
+
 export const nextClockFormat = (format: ClockFormat): ClockFormat =>
   CLOCK_FORMATS[(CLOCK_FORMATS.indexOf(format) + 1) % CLOCK_FORMATS.length];
 
 /** Local time zone; weekday, month and AM/PM names in the locale given to `createTimeFormat`. */
 export interface PoolTimeFormat {
-  /** "Wed 9, 06:00" */
-  weekdayDayTime(ms: EpochMs): string;
   /** The header clock: "Wed 9, 06:00", "Wed 9, 6:00 AM", "Wed, Dec 9, 06:00", "2026-12-09 06:00", "06:00 GMT+7". */
   clock(ms: EpochMs, format: ClockFormat): string;
   /** The full local date and time, for a tooltip. */
@@ -64,7 +66,6 @@ export const createTimeFormat = (locale: string): PoolTimeFormat => {
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
   };
   return {
-    weekdayDayTime,
     clock: (ms, format) => {
       switch (format) {
         case 'short24':
@@ -86,3 +87,6 @@ export const createTimeFormat = (locale: string): PoolTimeFormat => {
 /** Whole minutes from now to `ms`, rounded up so a countdown never shows 0m before it is due. */
 export const minutesUntil = (ms: EpochMs, nowMs: EpochMs): number =>
   Math.ceil((ms - nowMs) / MINUTE_MS);
+
+/** Every date and time on the page: English names, Indonesian conventions. */
+export const clockTime = createTimeFormat(CLOCK_LOCALE);

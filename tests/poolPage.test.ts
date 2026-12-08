@@ -85,9 +85,9 @@ describe('the rows', () => {
     expect(text(render(fixture()))).toBe(
       [
         'Dashi Sun 6, 15.56 5 hours Week',
-        'flowyourminds 5 hours 78% left Resets in 4h 44m Week 97% left Resets Tue 8, 23:00 (in 2d 7h)',
-        'secretz.main 5 hours 12% left Resets in 4h 4m Week 88% left Resets Sat 12, 23:00 (in 6d 7h)',
-        'flowyourminds No 5-hour limit Week 88% left Resets Thu 10, 17:36 (in 4d 1h)',
+        'flowyourminds 5 hours 78% left Resets in 4h 44m Week 97% left Resets Tue 8, 23.00 (in 2d 7h)',
+        'secretz.main 5 hours 12% left Resets in 4h 4m Week 88% left Resets Sat 12, 23.00 (in 6d 7h)',
+        'flowyourminds No 5-hour limit Week 88% left Resets Thu 10, 17.36 (in 4d 1h)',
       ].join(' ')
     );
   });
@@ -143,7 +143,7 @@ describe('a meter', () => {
     const [fiveHour, week] = cellsOf(rowOf(markup, 'Claude, secretz.main'));
     expect(fiveHour.copy).toBe('5 hours 100% left');
     expect(fiveHour.html).not.toContain('<time');
-    expect(week.copy).toContain('Resets Sat 12, 23:00 (in');
+    expect(week.copy).toContain('Resets Sat 12, 23.00 (in');
   });
 
   test('Codex has no 5-hour meter, only text for a screen reader', () => {
@@ -167,16 +167,16 @@ describe('the reset line', () => {
 
   test('names the weekday, day and 24h time from a day away, with the full time on hover', () => {
     const [, week] = cellsOf(rowOf(render(fixture()), 'Claude, flowyourminds'));
-    expect(week.copy).toContain('Resets Tue 8, 23:00 (in 2d 7h)');
+    expect(week.copy).toContain('Resets Tue 8, 23.00 (in 2d 7h)');
     expect(week.html).toContain('dateTime="2026-12-08T23:00:00.000Z"');
-    expect(week.html).toContain('title="Tuesday, December 8, 2026 at 23:00:00"');
+    expect(week.html).toContain('title="Tuesday, 8 December 2026 at 23.00.00"');
   });
 
   test('uses the date from exactly a day away and the countdown just inside it', () => {
     const weekReset = at('2026-12-08T23:00:00Z');
     const weekAt = (nowMs: number) =>
       cellsOf(rowOf(render(fixture(), { nowMs }), 'Claude, flowyourminds'))[1].copy;
-    expect(weekAt(weekReset - DAY_MS)).toContain('Resets Tue 8, 23:00 (in 1d 0h)');
+    expect(weekAt(weekReset - DAY_MS)).toContain('Resets Tue 8, 23.00 (in 1d 0h)');
     expect(weekAt(weekReset - DAY_MS + MINUTE_MS)).toContain('Resets in 23h 59m');
   });
 });
@@ -206,6 +206,49 @@ describe('a used-up week', () => {
     expect(fiveHour.dimmed).toBe(true);
     expect(week.dimmed).toBe(false);
     expect(markup.match(/data-dimmed/g)).toHaveLength(1);
+  });
+});
+
+describe('reset lines follow the header clock format', () => {
+  const weekCopy = (clockFormat: ClockFormat) =>
+    cellsOf(
+      rowOf(
+        renderToStaticMarkup(
+          createElement(PoolScreen, {
+            history: fixture(),
+            problem: null,
+            loading: false,
+            nowMs: NOW,
+            clockFormat,
+          })
+        ),
+        'Claude, flowyourminds'
+      )
+    )[1].copy;
+
+  test('uses the chosen format for a reset that is days away', () => {
+    expect(weekCopy('short12')).toContain('Resets Tue 8, 11.00 pm (in 2d 7h)');
+    expect(weekCopy('long')).toContain('Resets Tue, 8 Dec, 23.00 (in 2d 7h)');
+    expect(weekCopy('iso')).toContain('Resets 2026-12-08 23:00 (in 2d 7h)');
+  });
+
+  test('keeps the day when the format is the time alone', () => {
+    expect(weekCopy('time')).toContain('Resets Tue 8, 23.00 (in 2d 7h)');
+  });
+
+  test('leaves a countdown inside a day alone', () => {
+    const copy = text(
+      renderToStaticMarkup(
+        createElement(PoolScreen, {
+          history: fixture(),
+          problem: null,
+          loading: false,
+          nowMs: NOW,
+          clockFormat: 'iso',
+        })
+      )
+    );
+    expect(copy).toContain('Resets in 4h 44m');
   });
 });
 
@@ -250,7 +293,7 @@ describe('the run-out forecast', () => {
 
   test('names the day and time when it is a day or more away', () => {
     const [, week] = cells(pace(40, 70));
-    expect(week.copy).toContain('Runs out Mon 7, 15:56 (in 1d 0h)');
+    expect(week.copy).toContain('Runs out Mon 7, 15.56 (in 1d 0h)');
   });
 
   test('is not on the 5-hour cell', () => {
