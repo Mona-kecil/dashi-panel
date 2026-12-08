@@ -4,7 +4,7 @@ import { DashiMark } from '@/components/ui/DashiMark';
 import { IconEye, IconEyeOff } from '@/components/ui/icons';
 import { PoolRows } from './PoolRows';
 import { accountViews, staleMinutes } from './poolModel';
-import { createTimeFormat } from './timeFormat';
+import { createTimeFormat, nextClockFormat, type ClockFormat } from './timeFormat';
 import type { PoolProblem } from './usePoolHistory';
 import type { EpochMs, QuotaHistory } from './types';
 import styles from './PoolPage.module.scss';
@@ -16,6 +16,8 @@ interface PoolScreenProps {
   nowMs: EpochMs;
   streamerMode?: boolean;
   onStreamerModeChange?: (on: boolean) => void;
+  clockFormat?: ClockFormat;
+  onClockFormatChange?: (format: ClockFormat) => void;
 }
 
 /** What the quota page shows for one load state and one instant. No hooks beyond i18n. */
@@ -26,11 +28,15 @@ export function PoolScreen({
   nowMs,
   streamerMode = false,
   onStreamerModeChange,
+  clockFormat = 'short24',
+  onClockFormatChange,
 }: PoolScreenProps) {
   const { t, i18n } = useTranslation();
-  const localTime = useMemo(
-    () => createTimeFormat(i18n.language).weekdayDayTime(nowMs),
-    [i18n.language, nowMs]
+  const time = useMemo(() => createTimeFormat(i18n.language), [i18n.language]);
+  const clock = (
+    <time dateTime={new Date(nowMs).toISOString()} title={time.full(nowMs)}>
+      {time.clock(nowMs, clockFormat)}
+    </time>
   );
   const views = useMemo(() => (history ? accountViews(history, nowMs) : []), [history, nowMs]);
   const stale = history ? staleMinutes(history, nowMs) : null;
@@ -46,9 +52,18 @@ export function PoolScreen({
           {stale !== null ? (
             <span className={styles.stale}>{t('pool.updated_ago', { minutes: stale })}</span>
           ) : null}
-          <time className={styles.clock} dateTime={new Date(nowMs).toISOString()}>
-            {localTime}
-          </time>
+          {onClockFormatChange ? (
+            <button
+              type="button"
+              className={styles.clock}
+              aria-label={t('pool.clock_format')}
+              onClick={() => onClockFormatChange(nextClockFormat(clockFormat))}
+            >
+              {clock}
+            </button>
+          ) : (
+            <span className={styles.clock}>{clock}</span>
+          )}
           {onStreamerModeChange ? (
             <button
               type="button"

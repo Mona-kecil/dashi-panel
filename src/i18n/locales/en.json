@@ -2629,6 +2629,7 @@
     "duration_dh": "{{days}}d {{hours}}h",
     "in_time": "in {{time}}",
     "streamer_mode": "Streamer mode",
+    "clock_format": "Clock format",
     "no_five_hour": "No 5-hour limit",
     "updated_ago": "Updated {{minutes}} min ago",
     "account_error": "{{account}}: {{message}}",

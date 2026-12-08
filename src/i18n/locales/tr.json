@@ -2629,6 +2629,7 @@
     "duration_dh": "{{days}}g {{hours}}sa",
     "in_time": "{{time}} sonra",
     "streamer_mode": "Yayıncı modu",
+    "clock_format": "Saat biçimi",
     "no_five_hour": "5 saatlik sınır yok",
     "updated_ago": "{{minutes}} dk önce güncellendi",
     "account_error": "{{account}}: {{message}}",

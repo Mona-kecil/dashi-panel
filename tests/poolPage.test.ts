@@ -5,6 +5,13 @@ import i18n from '../src/i18n/index';
 import { parseQuotaHistory } from '../src/features/pool/parseHistory';
 import { DAY_MS, HOUR_MS, MINUTE_MS } from '../src/features/pool/poolModel';
 import { PoolScreen } from '../src/features/pool/PoolScreen';
+import {
+  CLOCK_FORMATS,
+  createTimeFormat,
+  nextClockFormat,
+  parseClockFormat,
+  type ClockFormat,
+} from '../src/features/pool/timeFormat';
 import type { PoolProblem } from '../src/features/pool/usePoolHistory';
 import type { QuotaHistory } from '../src/features/pool/types';
 import { FIXTURE_NOW_MS, buildPoolFixture } from './fixtures/poolHistory';
@@ -276,6 +283,52 @@ describe('an account with an error', () => {
 });
 
 describe('the header', () => {
+  const clockAt = (format: ClockFormat, locale = 'en') =>
+    createTimeFormat(locale).clock(NOW, format);
+
+  test('offers five formats of the same instant', () => {
+    expect(clockAt('short24')).toBe('Sun 6, 15:56');
+    expect(clockAt('short12')).toBe('Sun 6, 3:56 PM');
+    expect(clockAt('long')).toBe('Sun, Dec 6, 15:56');
+    expect(clockAt('iso')).toBe('2026-12-06 15:56');
+    expect(clockAt('time')).toBe('15:56 UTC');
+  });
+
+  test('names weekdays and months in the interface language', () => {
+    expect(clockAt('long', 'ru')).toMatch(/дек/);
+    expect(clockAt('long', 'ru')).not.toBe(clockAt('long'));
+    expect(clockAt('short24', 'ru')).not.toBe(clockAt('short24'));
+  });
+
+  test('cycles through every format and back', () => {
+    let format: ClockFormat = CLOCK_FORMATS[0];
+    const seen = CLOCK_FORMATS.map(() => (format = nextClockFormat(format)));
+    expect(new Set(seen).size).toBe(CLOCK_FORMATS.length);
+    expect(format).toBe(CLOCK_FORMATS[0]);
+  });
+
+  test('falls back to the default for a stored value it does not know', () => {
+    expect(parseClockFormat('bogus')).toBe('short24');
+    expect(parseClockFormat('iso')).toBe('iso');
+  });
+
+  test('renders the chosen format, and a button only when it can change', () => {
+    const withFormat = (clockFormat: ClockFormat, onClockFormatChange?: () => void) =>
+      renderToStaticMarkup(
+        createElement(PoolScreen, {
+          history: fixture(),
+          problem: null,
+          loading: false,
+          nowMs: NOW,
+          clockFormat,
+          onClockFormatChange,
+        })
+      );
+    expect(text(withFormat('iso'))).toContain('2026-12-06 15:56');
+    expect(withFormat('iso')).not.toContain('aria-label="Clock format"');
+    expect(withFormat('iso', () => {})).toContain('aria-label="Clock format"');
+  });
+
   test('shows the local date and time', () => {
     const markup = render(fixture());
     expect(text(markup)).toContain('Dashi Sun 6, 15:56');

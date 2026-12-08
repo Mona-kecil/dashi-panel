@@ -2620,6 +2620,7 @@
     "duration_dh": "{{days}}天{{hours}}小时",
     "in_time": "{{time}}后",
     "streamer_mode": "主播模式",
+    "clock_format": "时间格式",
     "no_five_hour": "无 5 小时限额",
     "updated_ago": "{{minutes}} 分钟前更新",
     "account_error": "{{account}}：{{message}}",

@@ -78,9 +78,21 @@ $phone: 639px;
 }
 
 .clock {
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--muted-foreground);
+  font: inherit;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
+}
+
+button.clock {
+  cursor: pointer;
+
+  &:hover {
+    color: var(--text-primary);
+  }
 }
 
 .streamerToggle {

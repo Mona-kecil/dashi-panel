@@ -2629,6 +2629,7 @@
     "duration_dh": "{{days}} ngày {{hours}} giờ",
     "in_time": "sau {{time}}",
     "streamer_mode": "Chế độ phát trực tiếp",
+    "clock_format": "Định dạng đồng hồ",
     "no_five_hour": "Không có giới hạn 5 giờ",
     "updated_ago": "Cập nhật {{minutes}} phút trước",
     "account_error": "{{account}}: {{message}}",

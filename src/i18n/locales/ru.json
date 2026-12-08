@@ -2647,6 +2647,7 @@
     "duration_dh": "{{days}}д {{hours}}ч",
     "in_time": "через {{time}}",
     "streamer_mode": "Режим стримера",
+    "clock_format": "Формат часов",
     "no_five_hour": "Нет 5-часового лимита",
     "updated_ago": "Обновлено {{minutes}} мин назад",
     "account_error": "{{account}}: {{message}}",
