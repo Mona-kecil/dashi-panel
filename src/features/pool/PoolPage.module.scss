@@ -65,10 +65,50 @@ $phone: 639px;
   flex: none;
 }
 
+.meta {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+}
+
 .stale {
   color: var(--warning-color);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
+}
+
+.clock {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.streamerToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: $radius-md;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+
+  &:hover,
+  &[aria-pressed='true'] {
+    color: var(--text-primary);
+  }
+}
+
+// Streamer mode: hide account names, including inside error lines.
+.row[data-streamer] {
+  .name,
+  .rowError {
+    filter: blur(6px);
+    user-select: none;
+  }
 }
 
 .muted {

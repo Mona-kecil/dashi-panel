@@ -1,8 +1,10 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DashiMark } from '@/components/ui/DashiMark';
+import { IconEye, IconEyeOff } from '@/components/ui/icons';
 import { PoolRows } from './PoolRows';
 import { accountViews, staleMinutes } from './poolModel';
+import { createTimeFormat } from './timeFormat';
 import type { PoolProblem } from './usePoolHistory';
 import type { EpochMs, QuotaHistory } from './types';
 import styles from './PoolPage.module.scss';
@@ -12,11 +14,24 @@ interface PoolScreenProps {
   problem: PoolProblem | null;
   loading: boolean;
   nowMs: EpochMs;
+  streamerMode?: boolean;
+  onStreamerModeChange?: (on: boolean) => void;
 }
 
 /** What the quota page shows for one load state and one instant. No hooks beyond i18n. */
-export function PoolScreen({ history, problem, loading, nowMs }: PoolScreenProps) {
-  const { t } = useTranslation();
+export function PoolScreen({
+  history,
+  problem,
+  loading,
+  nowMs,
+  streamerMode = false,
+  onStreamerModeChange,
+}: PoolScreenProps) {
+  const { t, i18n } = useTranslation();
+  const localTime = useMemo(
+    () => createTimeFormat(i18n.language).weekdayDayTime(nowMs),
+    [i18n.language, nowMs]
+  );
   const views = useMemo(() => (history ? accountViews(history, nowMs) : []), [history, nowMs]);
   const stale = history ? staleMinutes(history, nowMs) : null;
 
@@ -27,9 +42,26 @@ export function PoolScreen({ history, problem, loading, nowMs }: PoolScreenProps
           <DashiMark className={styles.brandMark} />
           Dashi
         </h1>
-        {stale !== null ? (
-          <span className={styles.stale}>{t('pool.updated_ago', { minutes: stale })}</span>
-        ) : null}
+        <div className={styles.meta}>
+          {stale !== null ? (
+            <span className={styles.stale}>{t('pool.updated_ago', { minutes: stale })}</span>
+          ) : null}
+          <time className={styles.clock} dateTime={new Date(nowMs).toISOString()}>
+            {localTime}
+          </time>
+          {onStreamerModeChange ? (
+            <button
+              type="button"
+              className={styles.streamerToggle}
+              aria-pressed={streamerMode}
+              aria-label={t('pool.streamer_mode')}
+              title={t('pool.streamer_mode')}
+              onClick={() => onStreamerModeChange(!streamerMode)}
+            >
+              {streamerMode ? <IconEyeOff size={16} /> : <IconEye size={16} />}
+            </button>
+          ) : null}
+        </div>
       </div>
 
       {problem ? (
@@ -45,7 +77,9 @@ export function PoolScreen({ history, problem, loading, nowMs }: PoolScreenProps
         <p className={styles.muted}>{t('pool.no_accounts')}</p>
       ) : null}
 
-      {views.length > 0 ? <PoolRows views={views} nowMs={nowMs} /> : null}
+      {views.length > 0 ? (
+        <PoolRows views={views} nowMs={nowMs} streamerMode={streamerMode} />
+      ) : null}
     </div>
   );
 }

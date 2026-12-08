@@ -17,7 +17,7 @@ const LOW_LEFT = 20;
 
 type TimeKind = 'resets' | 'runs_out';
 
-/** "Resets in 4h 10m" under a day away, "Resets Wed 9, 06:00" beyond. Same shape for "Runs out". */
+/** "Resets in 4h 10m" under a day away, "Resets Wed 9, 06:00 (in 2d 5h)" beyond. Same shape for "Runs out". */
 function TimeLine({
   atMs,
   nowMs,
@@ -43,7 +43,12 @@ function TimeLine({
         ? t('pool.resets_in', { time: duration })
         : t('pool.runs_out_in', { time: duration });
   } else {
-    const when = time.weekdayDayTime(atMs);
+    const total = minutesUntil(atMs, nowMs);
+    const days = Math.floor(total / (24 * 60));
+    const hours = Math.floor((total % (24 * 60)) / 60);
+    const when = `${time.weekdayDayTime(atMs)} (${t('pool.in_time', {
+      time: t('pool.duration_dh', { days, hours }),
+    })})`;
     text =
       kind === 'resets'
         ? t('pool.resets_at', { time: when })
@@ -98,12 +103,24 @@ function MeterCell({
   );
 }
 
-function AccountRow({ view, nowMs }: { view: AccountView; nowMs: EpochMs }) {
+function AccountRow({
+  view,
+  nowMs,
+  streamerMode,
+}: {
+  view: AccountView;
+  nowMs: EpochMs;
+  streamerMode: boolean;
+}) {
   const { t } = useTranslation();
   const { name, icon } = PROVIDERS[view.provider];
   const weekUsedUp = view.week !== null && view.week.left <= 0;
   return (
-    <li className={styles.row} aria-label={`${name}, ${view.label}`}>
+    <li
+      className={styles.row}
+      aria-label={`${name}, ${view.label}`}
+      data-streamer={streamerMode || undefined}
+    >
       <div className={styles.account}>
         <img className={styles.icon} src={icon} alt={name} />
         <span className={styles.name}>{view.label}</span>
@@ -142,7 +159,15 @@ function AccountRow({ view, nowMs }: { view: AccountView; nowMs: EpochMs }) {
   );
 }
 
-export function PoolRows({ views, nowMs }: { views: AccountView[]; nowMs: EpochMs }) {
+export function PoolRows({
+  views,
+  nowMs,
+  streamerMode,
+}: {
+  views: AccountView[];
+  nowMs: EpochMs;
+  streamerMode: boolean;
+}) {
   const { t } = useTranslation();
   return (
     <div className={styles.rows}>
@@ -153,7 +178,7 @@ export function PoolRows({ views, nowMs }: { views: AccountView[]; nowMs: EpochM
       </div>
       <ul className={styles.list}>
         {views.map((view) => (
-          <AccountRow key={view.id} view={view} nowMs={nowMs} />
+          <AccountRow key={view.id} view={view} nowMs={nowMs} streamerMode={streamerMode} />
         ))}
       </ul>
     </div>
