@@ -5,8 +5,8 @@ import type { EpochMs } from './types';
 export const CLOCK_FORMATS = ['short24', 'short12', 'long', 'iso', 'time'] as const;
 export type ClockFormat = (typeof CLOCK_FORMATS)[number];
 
-/** The header clock speaks Indonesian whatever the interface language is. */
-export const CLOCK_LOCALE = 'id-ID';
+/** The header clock keeps English names but follows Indonesian conventions: day before month, dotted 24h time. */
+export const CLOCK_LOCALE = 'en-ID';
 
 export const parseClockFormat = (value: unknown): ClockFormat =>
   CLOCK_FORMATS.find((format) => format === value) ?? CLOCK_FORMATS[0];

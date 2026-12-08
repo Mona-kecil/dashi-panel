@@ -84,7 +84,7 @@ describe('the rows', () => {
   test('say only what the quota is: names, windows, percent left, resets', () => {
     expect(text(render(fixture()))).toBe(
       [
-        'Dashi Min 6, 15.56 5 hours Week',
+        'Dashi Sun 6, 15.56 5 hours Week',
         'flowyourminds 5 hours 78% left Resets in 4h 44m Week 97% left Resets Tue 8, 23:00 (in 2d 7h)',
         'secretz.main 5 hours 12% left Resets in 4h 4m Week 88% left Resets Sat 12, 23:00 (in 6d 7h)',
         'flowyourminds No 5-hour limit Week 88% left Resets Thu 10, 17:36 (in 4d 1h)',
@@ -286,10 +286,10 @@ describe('the header', () => {
   const clockAt = (format: ClockFormat, locale = 'en') =>
     createTimeFormat(locale).clock(NOW, format);
 
-  test('shows the header clock in Indonesian while the interface stays English', () => {
+  test('shows the header clock with English names and Indonesian conventions', () => {
     const markup = render(fixture());
-    expect(text(markup)).toContain('Dashi Min 6, 15.56 5 hours');
-    expect(markup).toContain('title="Minggu, 06 Desember 2026 pukul 15.56.10"');
+    expect(text(markup)).toContain('Dashi Sun 6, 15.56 5 hours');
+    expect(markup).toContain('title="Sunday, 6 December 2026 at 15.56.10"');
   });
 
   test('offers five formats of the same instant', () => {
@@ -337,7 +337,7 @@ describe('the header', () => {
 
   test('shows the local date and time', () => {
     const markup = render(fixture());
-    expect(text(markup)).toContain('Dashi Min 6, 15.56');
+    expect(text(markup)).toContain('Dashi Sun 6, 15.56');
     expect(markup).toContain('dateTime="2026-12-06T15:56:10.000Z"');
   });
 });
