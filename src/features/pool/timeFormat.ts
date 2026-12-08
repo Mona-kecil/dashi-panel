@@ -5,13 +5,16 @@ import type { EpochMs } from './types';
 export const CLOCK_FORMATS = ['short24', 'short12', 'long', 'iso', 'time'] as const;
 export type ClockFormat = (typeof CLOCK_FORMATS)[number];
 
+/** The header clock speaks Indonesian whatever the interface language is. */
+export const CLOCK_LOCALE = 'id-ID';
+
 export const parseClockFormat = (value: unknown): ClockFormat =>
   CLOCK_FORMATS.find((format) => format === value) ?? CLOCK_FORMATS[0];
 
 export const nextClockFormat = (format: ClockFormat): ClockFormat =>
   CLOCK_FORMATS[(CLOCK_FORMATS.indexOf(format) + 1) % CLOCK_FORMATS.length];
 
-/** Local time zone; weekday, month and AM/PM names in the interface language. */
+/** Local time zone; weekday, month and AM/PM names in the locale given to `createTimeFormat`. */
 export interface PoolTimeFormat {
   /** "Wed 9, 06:00" */
   weekdayDayTime(ms: EpochMs): string;

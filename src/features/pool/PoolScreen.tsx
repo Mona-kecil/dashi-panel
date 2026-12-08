@@ -4,10 +4,12 @@ import { DashiMark } from '@/components/ui/DashiMark';
 import { IconEye, IconEyeOff } from '@/components/ui/icons';
 import { PoolRows } from './PoolRows';
 import { accountViews, staleMinutes } from './poolModel';
-import { createTimeFormat, nextClockFormat, type ClockFormat } from './timeFormat';
+import { CLOCK_LOCALE, createTimeFormat, nextClockFormat, type ClockFormat } from './timeFormat';
 import type { PoolProblem } from './usePoolHistory';
 import type { EpochMs, QuotaHistory } from './types';
 import styles from './PoolPage.module.scss';
+
+const CLOCK_TIME = createTimeFormat(CLOCK_LOCALE);
 
 interface PoolScreenProps {
   history: QuotaHistory | null;
@@ -31,11 +33,10 @@ export function PoolScreen({
   clockFormat = 'short24',
   onClockFormatChange,
 }: PoolScreenProps) {
-  const { t, i18n } = useTranslation();
-  const time = useMemo(() => createTimeFormat(i18n.language), [i18n.language]);
+  const { t } = useTranslation();
   const clock = (
-    <time dateTime={new Date(nowMs).toISOString()} title={time.full(nowMs)}>
-      {time.clock(nowMs, clockFormat)}
+    <time dateTime={new Date(nowMs).toISOString()} title={CLOCK_TIME.full(nowMs)}>
+      {CLOCK_TIME.clock(nowMs, clockFormat)}
     </time>
   );
   const views = useMemo(() => (history ? accountViews(history, nowMs) : []), [history, nowMs]);
